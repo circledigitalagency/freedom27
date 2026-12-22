@@ -19,6 +19,10 @@ import {
 	Landmark,
 	Microscope,
 	MessageCircleQuestion,
+	Check,
+	Compass,
+	Handshake,
+	Sprout,
 } from "lucide-react";
 import LogoCarousel from "~/components/carousel/partners";
 import { affiliates } from "~/lib/data";
@@ -36,8 +40,8 @@ const PHONE_TEL = "+27837848001";
 // Confirm this number is on WhatsApp before going live
 const WHATSAPP_NUMBER = "27837848001";
 // Put the PDF in /public with this name
-const COMPANY_PROFILE_URL =
-	"https://res.cloudinary.com/dfxorvtuc/image/upload/v1795117340/Freedom27_Business_Profile_1_egeq4x.pdf";
+// Served from /public — replace public/freedom27-company-profile.pdf to update it
+const COMPANY_PROFILE_URL = "/freedom27-company-profile.pdf";
 const HERO_IMAGE =
 	"https://res.cloudinary.com/dfxorvtuc/image/upload/v1794995393/Workplace_Leaders_Photo_imrd5z.jpg";
 
@@ -114,6 +118,37 @@ const orgServices = [
 		description:
 			"Supporting informed talent decisions, leadership development and employee growth through scientifically validated assessments.",
 	},
+];
+
+const esdPillars = [
+	{
+		icon: Sprout,
+		title: "Enterprise Development",
+		description:
+			"Supporting emerging businesses to become viable and sustainable.",
+	},
+	{
+		icon: Handshake,
+		title: "Supplier Development",
+		description:
+			"Strengthening existing suppliers to meet corporate standards and scale.",
+	},
+	{
+		icon: Compass,
+		title: "Strategic Alignment",
+		description:
+			"Ensuring ESD initiatives are aligned to business objectives, B-BBEE requirements, and industry demands.",
+	},
+];
+
+const esdServices = [
+	"SMME incubation & development programmes",
+	"Business coaching for emerging enterprises",
+	"Market access and sustainability support",
+	"Government & donor-funded programme delivery",
+	"Monitoring & evaluation (M&E) and reporting",
+	"Supplier readiness & onboarding support",
+	"ESD programme evaluation & impact measurement",
 ];
 
 const programmes = [
@@ -244,6 +279,7 @@ const interestAreas = [
 	"Leadership Coaching",
 	"Team Effectiveness",
 	"Workplace Wellbeing",
+	"Enterprise & Supplier Development",
 	"Other organisational support",
 	"Not sure yet",
 ];
@@ -257,6 +293,7 @@ const navGroups = [
 			["Team Effectiveness", "#services"],
 			["Change Management & Transition", "#services"],
 			["Strategy Facilitation & Performance", "#services"],
+			["Enterprise & Supplier Development", "#esd"],
 		],
 	},
 	{
@@ -309,7 +346,7 @@ export const meta: MetaFunction = () => {
 		{
 			name: "keywords",
 			content:
-				"leadership coaching South Africa, executive coaching Centurion, workplace wellbeing programmes, team effectiveness, psychological safety, change management, strategy facilitation, Freedom 27",
+				"leadership coaching South Africa, executive coaching Centurion, workplace wellbeing programmes, team effectiveness, psychological safety, change management, strategy facilitation, enterprise and supplier development, ESD, SMME development, B-BBEE, Freedom 27",
 		},
 		{ name: "robots", content: "index, follow" },
 		{ tagName: "link", rel: "canonical", href: url },
@@ -774,6 +811,62 @@ export default function Index() {
 					</div>
 				</section>
 
+				{/* ENTERPRISE & SUPPLIER DEVELOPMENT */}
+				<section id="esd" className="scroll-mt-20 bg-[#0B1929] text-white">
+					<div className={`${wrap} flex flex-col gap-12 py-24`}>
+						<div className="flex max-w-[760px] flex-col gap-3">
+							<H2 dark>Enterprise &amp; Supplier Development</H2>
+							<p className="text-lg text-[#C9D6DD]">Our approach integrates:</p>
+						</div>
+
+						<div className="grid gap-6 md:grid-cols-3">
+							{esdPillars.map(({ icon: Icon, title, description }) => (
+								<div
+									key={title}
+									className="flex flex-col gap-3 rounded-[20px] border border-white/10 bg-white/5 p-8"
+								>
+									<span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#22D3EE]/10">
+										<Icon
+											className="h-6 w-6 text-[#22D3EE]"
+											strokeWidth={1.8}
+											aria-hidden="true"
+										/>
+									</span>
+									<h3 className={`${heading} text-[22px] font-bold`}>{title}</h3>
+									<p className="text-[#C9D6DD]">{description}</p>
+								</div>
+							))}
+						</div>
+
+						<div className="grid gap-10 rounded-[20px] bg-[#12263A] p-8 md:p-10 lg:grid-cols-[1fr_2fr] lg:items-start">
+							<div className="flex flex-col gap-5">
+								<h3 className={`${heading} text-2xl font-bold`}>
+									What we offer
+								</h3>
+								<a
+									href={mailto("Enterprise & Supplier Development")}
+									className="inline-flex items-center gap-2 self-start rounded-full bg-[#22D3EE] px-6 py-3.5 font-semibold text-[#0B1929] no-underline transition hover:opacity-90"
+								>
+									Discuss an ESD programme
+									<ArrowRight className="h-4 w-4" />
+								</a>
+							</div>
+							<ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+								{esdServices.map((item) => (
+									<li key={item} className="flex items-start gap-3">
+										<Check
+											className="mt-1 h-[18px] w-[18px] shrink-0 text-[#22D3EE]"
+											strokeWidth={2.2}
+											aria-hidden="true"
+										/>
+										<span className="text-[#E2E8F0]">{item}</span>
+									</li>
+								))}
+							</ul>
+						</div>
+					</div>
+				</section>
+
 				{/* WAYS TO WORK WITH US */}
 				<section id="programmes" className="scroll-mt-20">
 					<div className={`${wrap} flex flex-col gap-10 py-24`}>
@@ -1035,7 +1128,7 @@ export default function Index() {
 							</div>
 							<a
 								href={COMPANY_PROFILE_URL}
-								download
+								download="Freedom27-Company-Profile.pdf"
 								className="mt-2 inline-flex items-center gap-2.5 self-start rounded-full border-[1.5px] border-white px-6 py-3.5 font-semibold text-white no-underline hover:bg-white hover:text-[#0B1929]"
 							>
 								<Download className="h-[18px] w-[18px]" />
