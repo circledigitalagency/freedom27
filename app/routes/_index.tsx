@@ -815,7 +815,6 @@ export default function Index() {
 				<section id="esd" className="scroll-mt-20 bg-[#0B1929] text-white">
 					<div className={`${wrap} flex flex-col gap-12 py-24`}>
 						<div className="flex max-w-[760px] flex-col gap-3">
-							<Eyebrow dark>What we do</Eyebrow>
 							<H2 dark>Enterprise &amp; Supplier Development</H2>
 							<p className="text-lg text-[#C9D6DD]">Our approach integrates:</p>
 						</div>
